@@ -1,0 +1,15 @@
+{
+  "name": "habitat-pg-billing-system",
+  "version": "1.0.0",
+  "description": "Full-stack MERN Application for PG Room Rent & Electricity Bill Splitting Management",
+  "scripts": {
+    "build": "npm ci --prefix client && npm run build --prefix client",
+    "start": "node server/server.js",
+    "install:server": "npm ci --prefix server",
+    "start:server": "cd server && node server.js",
+    "start:client": "cd client && npm run dev",
+    "build:client": "cd client && npm run build",
+    "test:calc": "cd server && node testCalculator.js"
+  },
+  "keywords": ["mern", "pg-management", "rent-calculator", "electricity-split", "react", "mongodb"]
+}
