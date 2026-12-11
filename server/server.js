@@ -91,10 +91,14 @@ mongoose.connect(mongoUri || 'mongodb://localhost:27017/rentroom', {
 });
 
 // Start Express Server
-app.listen(PORT, () => {
-  console.log(`=================================================`);
-  console.log(` Habitat Billing Server running on port ${PORT}`);
-  console.log(` API Endpoint: http://localhost:${PORT}/api/health`);
-  console.log(` Scenarios A, B, C and split logic ready!`);
-  console.log(`=================================================`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`=================================================`);
+    console.log(` Habitat Billing Server running on port ${PORT}`);
+    console.log(` API Endpoint: http://localhost:${PORT}/api/health`);
+    console.log(` Scenarios A, B, C and split logic ready!`);
+    console.log(`=================================================`);
+  });
+}
+
+module.exports = app;
