@@ -3,7 +3,7 @@ services:
     name: habitat
     runtime: node
     plan: free
-    buildCommand: npm ci --prefix client && npm ci --prefix server && npm run build --prefix client
+    buildCommand: npm install --prefix client --include=dev && npm ci --prefix server && npm run build --prefix client
     startCommand: node server/server.js
     healthCheckPath: /api/health
     envVars:
